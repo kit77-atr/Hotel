@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAN HUAY TARA | Reconnect with Nature</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. SETTINGS & VARIABLES --- */
+        :root {
+            --primary-color: #2c4a3b; /* เขียวเข้ม */
+            --secondary-color: #8da399; /* เขียวอมเทา */
+            --accent-color: #d4a373; /* สีน้ำตาลทอง */
+            --bg-color: #f9f7f2; /* สีครีมกระดาษ */
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden; /* ป้องกันสกรอลแนวนอน */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- 2. GLASS NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85); /* กระจกฝ้า */
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์ขีดเส้นใต้เมื่อเอาเมาส์ชี้ */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .btn-book {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(44, 74, 59, 0.3);
+        }
+
+        .btn-book:hover {
+            transform: translateY(-2px);
+            background-color: #1a3025;
+            box-shadow: 0 8px 20px rgba(44, 74, 59, 0.4);
+        }
+
+        /* --- 3. PARALLAX HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070&auto=format&fit=crop'); 
+            background-attachment: fixed; /* หัวใจของ Parallax */
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 60px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 800px;
+            animation: fadeIn Up 1.5s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-color);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* --- 4. CARDS & GRID --- */
+        .experiences {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            background: #f4f8f6;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- 5. ABOUT SECTION --- */
+        .about-bg {
+            background-color: #2c4a3b; /* พื้นหลังสีเขียวเข้ม */
+            color: var(--white);
+            padding: 120px 0;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23385c4a' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .about-text h2 {
+            color: var(--accent-color);
+            font-size: 3rem;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+        }
+
+        .link-arrow {
+            color: var(--white);
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .link-arrow:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 6. FOOTER & SOCIAL BUTTONS --- */
+        footer {
+            padding: 80px 0;
+            background: #222;
+            color: #fff;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: var(--white);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ปุ่ม Social แบบใหม่ */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .social-btn i {
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* แยกสีปุ่มเมื่อ Hover */
+        .social-btn.maps:hover { color: #4285F4; }
+        .social-btn.wa:hover { color: #25D366; }
+        .social-btn.ig:hover { color: #E1306C; }
+
+        .copyright {
+            color: #777;
+            font-size: 0.8rem;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* ซ่อนเมนูบนมือถือเพื่อความเรียบง่าย */
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero { background-attachment: scroll; } /* ปิด parallax บนมือถือบางรุ่นเพื่อประสิทธิภาพ */
+            .grid { grid-template-columns: 1fr; }
+            .social-links { flex-direction: column; align-items: center; }
+            .social-btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">BAN HUAY TARA</div>
+            <ul>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Experiences</a></li>
+                <li><a href="#">Stay</a></li>
+                <li><a href="#">Getting Here</a></li>
+                <li><a href="#" class="btn-book">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Reconnect with Nature</h1>
+            <p>Experience the authentic Lanna way of life in a hidden eco-village, just 45 minutes from Chiang Mai.</p>
+            <a href="#" class="btn-primary">Explore Experiences</a>
+        </div>
+    </section>
+
+    <section class="experiences container">
+        <h2 class="section-title">Discover Local Life</h2>
+        <p class="subtitle">Authentic Experiences: More than just a visit, it's a journey into local wisdom.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="icon">☕</div>
+                <h3>Organic Hill Tribe Coffee</h3>
+                <p>Taste the rich aroma of locally grown Arabica beans. Hand-roasted by the villagers and brewed by the stream.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🍲</div>
+                <h3>Farm-to-Table Cooking</h3>
+                <p>Harvest fresh organic vegetables from our garden and learn to cook authentic Northern Thai dishes (Lanna Food).</p>
+            </div>
+            <div class="card">
+                <div class="icon">🧶</div>
+                <h3>Natural Dye Workshop</h3>
+                <p>Create your own scarf using natural colors from tree bark and flowers. A unique souvenir made by you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-bg">
+        <div class="container about">
+            <div class="about-text">
+                <h2>A Sanctuary in the Mountains</h2>
+                <p>Ban Huay Tara is a small, community-based tourism village dedicated to preserving our ancestral heritage. Located in a lush valley near Chiang Mai, we invite you to slow down.</p>
+                <p><strong>We are not a hotel; we are a community.</strong> When you stay with us, you support local families and help preserve the forest.</p>
+                <br>
+                <a href="#" class="link-arrow">Read Our Story &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>BAN HUAY TARA</h3>
+            <p style="color: #aaa;">Chiang Mai, Thailand</p>
+            
+            <div class="social-links">
+                <a href="https://maps.app.goo.gl/QtCrr9Z6hLt7XvG48" target="_blank" class="social-btn maps">
+                    <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                </a>
+                
+                <a href="https://wa.me/66812345678" target="_blank" class="social-btn wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                
+                <a href="https://www.instagram.com/wxt_thanaxd" target="_blank" class="social-btn ig">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+            </div>
+
+            <p class="copyright">© 2024 Ban Huay Tara Community Enterprise. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
