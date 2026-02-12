@@ -339,14 +339,109 @@
             padding-top: 20px;
         }
 
-        /* --- RESPONSIVE --- */
+        /* --- RESPONSIVE 100% PERFECT FIT --- */
         @media (max-width: 768px) {
-            nav ul { display: none; } /* ซ่อนเมนูบนมือถือเพื่อความเรียบง่าย */
-            .hero-content h1 { font-size: 2.8rem; }
-            .hero { background-attachment: scroll; } /* ปิด parallax บนมือถือบางรุ่นเพื่อประสิทธิภาพ */
-            .grid { grid-template-columns: 1fr; }
-            .social-links { flex-direction: column; align-items: center; }
-            .social-btn { width: 100%; max-width: 300px; justify-content: center; }
+            /* 1. Header: จัดเรียงเมนูใหม่เป็นแนวตั้งสวยๆ แทนการซ่อน */
+            header {
+                padding: 15px 0;
+                position: absolute; /* เปลี่ยนเป็น absolute บนมือถือเพื่อให้เลื่อนตามได้ถ้ารกตา หรือใช้ fixed เหมือนเดิม */
+                position: fixed; 
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            /* เปลี่ยนจากการซ่อน (display: none) เป็นการแสดงผลแบบย่อส่วน */
+            nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                padding: 0 10px;
+            }
+
+            nav ul li a {
+                font-size: 0.85rem; /* ลดขนาดตัวอักษรเมนูลงเล็กน้อย */
+            }
+
+            /* 2. Hero: ปรับขนาดตัวหนังสือและระยะห่าง */
+            .hero {
+                background-attachment: scroll; /* แก้ปัญหากระตุกใน iOS */
+                height: auto;
+                min-height: 100vh;
+                padding: 140px 0 60px; /* เพิ่ม padding บนเพื่อให้พ้นเมนู */
+            }
+
+            .hero-content {
+                padding: 30px 20px;
+                margin-top: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem; /* ลดขนาดหัวข้อ */
+                line-height: 1.2;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .btn-primary {
+                width: 100%; /* ปุ่มเต็มความกว้าง */
+                padding: 12px 20px;
+            }
+
+            /* 3. Content: จัดระยะขอบให้ไม่อึดอัด */
+            .experiences {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 40px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr; /* เรียงการ์ดเป็นแถวเดี่ยว */
+                gap: 30px;
+            }
+
+            .card {
+                padding: 30px 20px; /* ลด padding การ์ด */
+            }
+
+            /* 4. About: ปรับขนาดตัวหนังสือ */
+            .about-bg {
+                padding: 60px 0;
+            }
+
+            .about-text h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-text p {
+                font-size: 1rem;
+            }
+
+            /* 5. Footer & Social: ปุ่มเต็มจอ */
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                gap: 15px;
+            }
+
+            .social-btn {
+                width: 100%; /* ปุ่มกว้างเต็มจอ */
+                justify-content: center;
+                max-width: 100%;
+            }
         }
 
         /* Animation Keyframes */
@@ -409,7 +504,7 @@
                 <p>Ban Huay Tara is a small, community-based tourism village dedicated to preserving our ancestral heritage. Located in a lush valley near Chiang Mai, we invite you to slow down.</p>
                 <p><strong>We are not a hotel; we are a community.</strong> When you stay with us, you support local families and help preserve the forest.</p>
                 <br>
-                <a href="#" class="link-arrow">Read Our Story &rarr;</a>
+                <a href="#" class="link-arrow">Read Our Story →</a>
             </div>
         </div>
     </section>
