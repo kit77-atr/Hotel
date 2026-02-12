@@ -60,7 +60,7 @@
             width: 100%;
             padding: 20px 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.85); /* กระจกฝ้า */
+            background: rgba(255, 255, 255, 0.95); /* ปรับความทึบเล็กน้อยเพื่อให้เมนูชัดขึ้น */
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(0,0,0,0.05);
             box-shadow: 0 5px 20px rgba(0,0,0,0.03);
@@ -70,6 +70,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative; /* สำคัญสำหรับ Dropdown */
         }
 
         .logo {
@@ -121,6 +122,14 @@
             transform: translateY(-2px);
             background-color: #1a3025;
             box-shadow: 0 8px 20px rgba(44, 74, 59, 0.4);
+        }
+
+        /* --- [NEW] HAMBURGER MENU STYLES --- */
+        .menu-toggle {
+            display: none; /* ซ่อนใน PC */
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            cursor: pointer;
         }
 
         /* --- 3. PARALLAX HERO SECTION --- */
@@ -341,29 +350,50 @@
 
         /* --- RESPONSIVE 100% PERFECT FIT --- */
         @media (max-width: 768px) {
-            /* 1. Header: จัดเรียงเมนูใหม่เป็นแนวตั้งสวยๆ แทนการซ่อน */
+            /* 1. Header & Menu Toggle */
+            .menu-toggle {
+                display: block; /* แสดงปุ่ม Hamburger */
+            }
+
+            /* Dropdown Menu Style */
+            nav ul {
+                display: none; /* ซ่อนไว้ก่อน */
+                position: absolute;
+                top: 100%; /* ต่อจาก Header */
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                border-top: 1px solid #eee;
+            }
+
+            /* Class ที่ใช้เปิดเมนูด้วย JS */
+            nav ul.active {
+                display: flex;
+                animation: fadeIn 0.3s ease;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
             header {
                 padding: 15px 0;
-                position: absolute; /* เปลี่ยนเป็น absolute บนมือถือเพื่อให้เลื่อนตามได้ถ้ารกตา หรือใช้ fixed เหมือนเดิม */
                 position: fixed; 
             }
             
             nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            /* เปลี่ยนจากการซ่อน (display: none) เป็นการแสดงผลแบบย่อส่วน */
-            nav ul {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-                padding: 0 10px;
+                /* คงค่า flex เพื่อจัด logo กับ hamburger ให้อยู่คนละฝั่ง */
+                justify-content: space-between; 
             }
 
             nav ul li a {
-                font-size: 0.85rem; /* ลดขนาดตัวอักษรเมนูลงเล็กน้อย */
+                font-size: 1.1rem; /* เพิ่มขนาดตัวหนังสือในเมนูมือถือ */
+                color: var(--primary-color);
+                display: block;
             }
 
             /* 2. Hero: ปรับขนาดตัวหนังสือและระยะห่าง */
@@ -456,7 +486,12 @@
     <header>
         <nav class="container">
             <div class="logo">BAN HUAY TARA</div>
-            <ul>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <ul id="nav-menu">
                 <li><a href="#">Our Story</a></li>
                 <li><a href="#">Experiences</a></li>
                 <li><a href="#">Stay</a></li>
@@ -531,6 +566,13 @@
             <p class="copyright">© 2024 Ban Huay Tara Community Enterprise. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("nav-menu");
+            menu.classList.toggle("active");
+        }
+    </script>
 
 </body>
 </html>
